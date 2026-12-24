@@ -557,5 +557,44 @@ document.querySelectorAll("[data-track]").forEach(function(a){
   a.addEventListener("click",function(){track(a.dataset.track,a.dataset.where)});
 });
 </script>
+<!-- POPUP: cuộn xuống xem thông tin tour và giá -->
+<style>
+#sc-pop{position:fixed;inset:0;background:rgba(13,45,68,.8);display:flex;align-items:center;justify-content:center;z-index:99999;padding:20px}
+#sc-pop[hidden]{display:none}
+#sc-pop .bx{background:#fff;border-radius:18px;padding:26px 22px;max-width:360px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.5);font-family:system-ui,"Segoe UI",Arial,sans-serif}
+#sc-pop .ar{display:block;font-size:30px;animation:sc-bn 1.2s infinite}
+#sc-pop p{font-size:20px;font-weight:800;color:#0d2d44;margin:0 0 6px;line-height:1.35}
+#sc-pop button{margin-top:14px;background:#f08a1e;color:#fff;border:0;border-radius:99px;padding:12px 28px;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+#sc-pop button:focus-visible{outline:3px solid #0d2d44;outline-offset:2px}
+@keyframes sc-bn{50%{transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){#sc-pop .ar{animation:none}}
+</style>
+<div id="sc-pop" role="dialog" aria-modal="true" aria-labelledby="sc-pt">
+  <div class="bx"><span class="ar" aria-hidden="true">👇</span><p id="sc-pt"></p><button id="sc-px" type="button"></button></div>
+</div>
+<script>
+(function(){
+  var T={
+    vi:["Cuộn xuống để xem thông tin tour và giá","Đã hiểu"],
+    en:["Scroll down to see tour info and prices","Got it"],
+    ru:["Прокрутите вниз, чтобы увидеть информацию о турах и ценах","Понятно"]
+  };
+  var pop=document.getElementById("sc-pop"),t=document.getElementById("sc-pt"),b=document.getElementById("sc-px");
+  function lang(){
+    var l=(document.documentElement.lang||navigator.language||"vi").slice(0,2).toLowerCase();
+    return T[l]?l:"en";
+  }
+  function fill(){var x=T[lang()];t.textContent=x[0];b.textContent=x[1];}
+  function close(){pop.hidden=true;}
+  fill();
+  // cập nhật chữ nếu trang đổi ngôn ngữ qua thuộc tính lang của <html>
+  new MutationObserver(fill).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  b.addEventListener("click",close);
+  pop.addEventListener("click",function(e){if(e.target===pop)close();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});
+  b.focus();
+})();
+</script>
+<!-- HẾT POPUP -->
 </body>
 </html>
